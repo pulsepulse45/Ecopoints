@@ -1,3 +1,4 @@
+import io.github.pixee.security.ObjectInputFilters;
 import java.io.*;
 import java.util.*;
 import java.time.LocalDate;
@@ -250,10 +251,11 @@ public class EcoPointsRecyclingTracker {
             // Open an ObjectInputStream to read from the file "households.ser"
             ObjectInputStream in = new ObjectInputStream(new FileInputStream("households.ser"))
         ) {
-            // Read the object from the file and cast it back to the correct type
-            households = (Map<String, Household>) in.readObject();
+            
+            ObjectInputFilters.enableObjectFilterIfUnprotected(in);
 
-            // Confirmation message to let the user know data was loaded
+            
+            households = (Map<String, Household>) in.readObject();
             System.out.println("Household data loaded.");
         } catch (FileNotFoundException e) {
             // Task 8
